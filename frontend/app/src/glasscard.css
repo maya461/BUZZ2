@@ -1,0 +1,162 @@
+/* --- Glass Card Dark Theme (matches dashboard + index.css) --- */
+
+.glass-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh; /* adjust for header */
+  padding: 20px;
+}
+
+.glass-card {
+  background: rgba(42, 42, 48, 0.85); /* Lighter than background #2a2a30 */
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  padding: 60px;
+  width: 500px;
+  max-width: 90%;
+  text-align: center;
+  transition: 0.3s ease;
+  border: 1px solid rgba(88, 85, 84, 0.4); /* Lighter border for contrast */
+}
+
+.glass-card h1, 
+.glass-card h2 {
+  color: #f8f8fa;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Input fields */
+.input, 
+.glass-form input {
+  width: 90%;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 12px;
+  border: 1px solid rgba(88, 85, 84, 0.5);
+  background: rgba(35, 34, 42, 0.7); /* Slightly transparent */
+  outline: none;
+  font-size: 1rem;
+  color: #f0f0f4;
+  transition: border 0.2s, background 0.2s;
+}
+.input:focus, 
+.glass-form input:focus {
+  border-color: #706868;
+  background: rgba(42, 42, 48, 0.9);
+  box-shadow: 0 0 0 2px rgba(112, 104, 104, 0.3);
+}
+
+/* Buttons */
+.btn, 
+.glass-form button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: #444140;
+  color: #f8fafc;
+  font-weight: bold;
+  transition: 0.3s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.btn:hover, 
+.glass-form button:hover {
+  background: #706868;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(68, 65, 64, 0.6);
+}
+
+/* Dashboard layout */
+.dashboard {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.dashboard-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding: 40px 20px;
+}
+
+.dashboard-card {
+  background: rgba(42, 42, 48, 0.85); /* Lighter glass effect */
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  width: 400px;
+  min-height: 500px;
+  padding: 30px;
+  transition: 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  color: #f3f3f7;
+  border: 1px solid rgba(88, 85, 84, 0.4);
+}
+.dashboard-card h2 {
+  margin-bottom: 20px;
+  text-align: center;
+  color: #f8f8fa;
+}
+
+/* Glass large card (optional for overview sections) */
+.glass-card-large {
+  background: rgba(42, 42, 48, 0.85);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  padding: 60px;
+  width: 300px;
+  text-align: center;
+  font-weight: bold;
+  color: #f8f8fa;
+  border: 1px solid rgba(88, 85, 84, 0.4);
+}
+
+/* Page container for login/register */
+.page-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.login-card {
+  background: rgba(42, 42, 48, 0.9); /* More opaque, lighter than BG */
+  border-radius: 20px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 1px rgba(255, 255, 255, 0.15) inset;
+  padding: 60px;
+  width: 500px;
+  max-width: 90%;
+  text-align: center;
+  transition: 0.3s ease;
+  border: 1px solid rgba(112, 104, 104, 0.5); /* Brighter border */
+  color: #f8f8fa;
+}
+
+.login-card:hover {
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.6), 0 0 2px rgba(255, 255, 255, 0.2) inset;
+  transform: translateY(-2px);
+}
+
+/* Responsive smaller screen */
+@media (max-width: 900px) {
+  .dashboard-card {
+    width: 90%;
+    min-height: auto;
+  }
+}

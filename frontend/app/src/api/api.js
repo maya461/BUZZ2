@@ -74,6 +74,9 @@ export const likePost = async (postId, userId) => {
   return res.json();
 };
 
+
+
+
 export const commentPost = async (postId, userId, content) => {
   const res = await fetch(`${API_URL}/posts/comment`, {
     method: "POST",
@@ -91,3 +94,27 @@ export const deletePost = async (postId, userId) => {
   });
   return res.json();
 };
+
+
+
+
+
+
+
+
+// //----------------REPOTING ------------------------//
+
+// //----------------REPORT POST----------------//
+// export const reportPost = async (postId, userId, reason) => {
+//   const res = await fetch(`${API_URL}/posts/report`, {
+//     method: "POST",
+//     headers: { "Content-Type": "application/json" },
+//     body: JSON.stringify({ postId, userId, reason }),
+//   });
+//   return res.json();
+// };
+
+// export const getAllReports = async () => {
+//   const res = await fetch(`${API_URL}/posts/reports`);
+//   return res.json();
+// };

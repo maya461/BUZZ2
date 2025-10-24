@@ -28,6 +28,9 @@ router.get("/", async (req, res) => {
   try {
     const searchParam = search ? `%${search}%` : "";
 
+
+    //p.created_at, -- include this below for time
+
     const result = await pool.query(
       `
       SELECT
@@ -40,6 +43,7 @@ router.get("/", async (req, res) => {
         p.images::text AS images,
         p.user_id AS "userId",
         u.username,
+        
         COALESCE(lc.count, 0)::int AS "likesCount",
         CASE WHEN ul.user_id IS NULL THEN false ELSE true END AS "likedByUser",
         COALESCE(
@@ -104,6 +108,13 @@ router.get("/", async (req, res) => {
   }
 });
 
+
+
+
+
+
+
+
 // -------------------- CREATE POST --------------------
 router.post("/", upload.array("images", 10), async (req, res) => {
   const { title, content, keywords, type, userId, college } = req.body;
@@ -124,12 +135,29 @@ router.post("/", upload.array("images", 10), async (req, res) => {
     // Save image paths
     const images = req.files.map(f => `/uploads/${f.filename}`);
 
-    // Insert post
+    //Insert post
     const result = await pool.query(
       `INSERT INTO posts (user_id, type, title, content, keywords, college, images)
        VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb) RETURNING *`,
       [userId, type || "campus", title, content, keywords || "", college, JSON.stringify(images)]
     );
+
+
+      /*for time */
+//       // -------------------- CREATE POST --------------------
+// const result = await pool.query(
+//   `INSERT INTO posts 
+//      (user_id, type, title, content, keywords, college, images, created_at)
+//    VALUES 
+//      ($1, $2, $3, $4, $5, $6, $7::jsonb, NOW())
+//    RETURNING *`,
+//   [userId, type || "campus", title, content, keywords || "", college, JSON.stringify(images)]
+// );
+
+
+
+
+
 
     const post = result.rows[0];
     const responsePost = {
@@ -144,7 +172,9 @@ router.post("/", upload.array("images", 10), async (req, res) => {
       images,
       likesCount: 0,
       likedByUser: false,
-      comments: []
+      comments: [],
+      createdAt: post.created_at // add this line   /.for time
+
     };
 
     res.json({ success: true, data: responsePost });
@@ -238,5 +268,103 @@ router.delete("/", async (req, res) => {
     res.status(500).json({ success: false, message: err.message });
   }
 });
+
+
+
+
+
+
+
+
+
+//----------------report----------------//
+
+
+//----------------REPORT POST----------------//
+
+// // -------------------- REPORT POST --------------------
+// router.post("/report", async (req, res) => {
+//   const { postId, userId, reason } = req.body;
+
+//   if (!userId || !postId) {
+//     return res.json({ success: false, message: "Missing userId or postId" });
+//   }
+
+//   try {
+//     // Check if post exists
+//     const postCheck = await pool.query(`SELECT id FROM posts WHERE id = $1`, [postId]);
+//     if (postCheck.rowCount === 0) {
+//       return res.json({ success: false, message: "Post not found" });
+//     }
+
+//     // Check if user already reported this post
+//     const existingReport = await pool.query(
+//       `SELECT id FROM reports WHERE post_id = $1 AND reporter_id = $2`,
+//       [postId, userId]
+//     );
+
+//     if (existingReport.rowCount > 0) {
+//       return res.json({ success: false, message: "You have already reported this post" });
+//     }
+
+//     // Insert report
+//     await pool.query(
+//       `INSERT INTO reports (post_id, reporter_id, reason) VALUES ($1, $2, $3)`,
+//       [postId, userId, reason || "No reason provided"]
+//     );
+
+//     res.json({ success: true, message: "Post reported successfully" });
+
+//   } catch (err) {
+//     console.error("Report post error:", err);
+//     res.status(500).json({ success: false, message: err.message });
+//   }
+// });
+
+// // -------------------- GET ALL REPORTS (Admin/Debug) --------------------
+// router.get("/reports", async (req, res) => {
+//   try {
+//     const result = await pool.query(
+//       `
+//       SELECT 
+//         r.id,
+//         r.post_id AS "postId",
+//         r.reporter_id AS "reporterId",
+//         r.reason,
+//         r.created_at AS "createdAt",
+//         p.title AS "postTitle",
+//         p.content AS "postContent",
+//         u.username AS "reporterUsername",
+//         owner.username AS "postOwnerUsername"
+//       FROM reports r
+//       JOIN posts p ON p.id = r.post_id
+//       JOIN users u ON u.id = r.reporter_id
+//       JOIN users owner ON owner.id = p.user_id
+//       ORDER BY r.created_at DESC
+//       `
+//     );
+//     res.json({ success: true, data: result.rows });
+//   } catch (err) {
+//     console.error("Get reports error:", err);
+//     res.status(500).json({ success: false, message: err.message });
+//   }
+// });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 export default router;

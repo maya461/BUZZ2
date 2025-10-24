@@ -6,8 +6,12 @@ import {
   deletePost,
   likePost,
   commentPost,
+    reportPost,  // ADD THIS FOR REPROTING
 } from "../api/api";
 import "../dashboard.css";
+
+
+
 
 export default function Dashboard() {
   const [currentUser, setCurrentUser] = useState(() => {
@@ -35,9 +39,45 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [expandedImage, setExpandedImage] = useState(null);
 
+  const [bookmarks, setBookmarks] = useState([]);
+
+
+
+
+const VALID_KEYWORDS = [
+  "internship",
+  "job",
+  "resume",
+  "cv",
+  "interview",
+  "sde",
+  "data science",
+  "ml",
+  "ai",
+  "machine learning",
+  "web development",
+  "flutter",
+  "react",
+  "python",
+  "java",
+  "coding",
+  "placement",
+  "career",
+  "project",
+  "github",
+  "portfolio"
+];
+
+
+
   useEffect(() => {
     fetchPosts();
   }, [tab, searchQuery]);
+
+
+
+
+
 
   const fetchPosts = async () => {
     setLoading(true);
@@ -49,7 +89,16 @@ export default function Dashboard() {
           comments: Array.isArray(post.comments) ? post.comments : [],
           images: Array.isArray(post.images) ? post.images : 
                   (typeof post.images === 'string' ? JSON.parse(post.images) : []),
+
+
+                    // Add this line to include creation time
+  //  createdAt: post.createdAt || post.created_at || new Date().toISOString()
+
+
+
         }));
+
+    
         setPosts(normalizedPosts);
       } else {
         console.error("fetch posts returned failure:", res);
@@ -60,6 +109,9 @@ export default function Dashboard() {
       setLoading(false);
     }
   };
+
+
+
 
   const handleImageChange = (e) => {
     const files = Array.from(e.target.files);
@@ -85,6 +137,11 @@ export default function Dashboard() {
     setImagePreviews((prev) => prev.filter((_, i) => i !== index));
   };
 
+
+
+
+
+
   const handleCreatePost = async () => {
     console.log("=== Creating Post ===");
     console.log("Current user:", currentUser);
@@ -98,6 +155,72 @@ export default function Dashboard() {
       alert("🚫 Please fill title, content, and college.");
       return;
     }
+
+
+//      // ======= INSERT THIS BLOCK HERE =======
+//   // ======= Keywords validation =======
+// if (newPost.keywords) {
+
+//   const keywordsArray = newPost.keywords
+//     .toLowerCase()
+//     .split(",")
+//     .map(k => k.trim());
+
+//   const hasInvalidKeyword = keywordsArray.some(k => !VALID_KEYWORDS.includes(k));
+//   if (hasInvalidKeyword) {
+//     alert(
+//       "🚫 Keywords must be one of: " + VALID_KEYWORDS.join(", ")
+//     );
+//     return;
+//   }
+// }
+
+// // ======= College validation =======
+// // ======= College validation =======
+// const VALID_COLLEGES = [
+//   // NITs
+//   "NIT Agartala","NIT Arunachal Pradesh","NIT Assam","NIT Bhopal","NIT Calicut",
+//   "NIT Delhi","NIT Durgapur","NIT Goa","NIT Jamshedpur","NIT Jaipur",
+//   "NIT Kurukshetra","NIT Manipur","NIT Meghalaya","NIT Mizoram","NIT Nagaland",
+//   "NIT Patna","NIT Puducherry","NIT Raipur","NIT Rourkela","NIT Sikkim",
+//   "NIT Silchar","NIT Surat","NIT Srinagar","NIT Surathkal","NIT Tiruchirappalli",
+//   "NIT Warangal",
+//   // IITs
+//   "IIT Bombay","IIT Delhi","IIT Kanpur","IIT Kharagpur","IIT Madras",
+//   "IIT Guwahati","IIT Roorkee","IIT BHU","IIT Indore","IIT Mandi",
+//   "IIT Jodhpur","IIT Patna","IIT Ropar","IIT Bhubaneswar","IIT Hyderabad",
+//   "IIT Gandhinagar","IIT (ISM) Dhanbad","IIT Palakkad","IIT Tirupati","IIT Goa",
+//   "IIT Jammu","IIT Bhilai","IIT Dharwad","IIT Jammu","IIT Dhanbad"
+// ];
+
+// const isValidCollege = VALID_COLLEGES.some(
+//   c => c.toLowerCase() === newPost.college.trim().toLowerCase()
+// );
+// if (!isValidCollege) {
+//   alert(
+//     "🚫 Please enter a valid IIT/NIT name from the official list."
+//   );
+//   return;
+// }
+
+
+
+
+
+
+
+
+//emd
+
+
+
+
+
+
+
+
+
+
 
     const postData = {
       title: newPost.title,
@@ -147,6 +270,17 @@ export default function Dashboard() {
     }
   };
 
+
+
+
+
+
+
+
+
+
+
+
   const handleDelete = async (postId) => {
     if (!window.confirm("Delete this post?")) return;
     try {
@@ -161,6 +295,19 @@ export default function Dashboard() {
       alert("Failed to delete post");
     }
   };
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   const handleLike = async (postId) => {
     try {
@@ -182,6 +329,20 @@ export default function Dashboard() {
       console.error("Like error:", err);
     }
   };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   const handleComment = async (postId) => {
     if (!currentUser.userId) {
@@ -208,9 +369,31 @@ export default function Dashboard() {
     }
   };
 
+
+
+
+
+
+
+
+
+
+
+
+
+
   const toggleComments = (postId) => {
     setViewComments((prev) => ({ ...prev, [postId]: !prev[postId] }));
   };
+
+
+
+
+
+
+
+
+
 
   const handleKeyPress = (e, postId) => {
     if (e.key === "Enter" && !e.shiftKey) {
@@ -219,6 +402,55 @@ export default function Dashboard() {
     }
   };
 
+
+
+
+
+//   //----------BOOKMARKING--------
+
+//  const handleBookmark = async (postId) => {
+//   if (!currentUser.userId) {
+//     alert("You must be logged in to bookmark posts.");
+//     return;
+//   }
+
+//   const isBookmarked = bookmarks.includes(postId);
+//   try {
+//     if (isBookmarked) {
+//       await axios.post("http://localhost:5000/posts/unbookmark", { userId: currentUser.userId, postId });
+//       setBookmarks(prev => prev.filter(id => id !== postId));
+
+//       // Update post object for UI
+//       setPosts(prev => prev.map(post => 
+//         post.id === postId ? { ...post, bookmarked: false } : post
+//       ));
+
+//     } else {
+//       await axios.post("http://localhost:5000/posts/bookmark", { userId: currentUser.userId, postId });
+//       setBookmarks(prev => [...prev, postId]);
+
+//       // Update post object for UI
+//       setPosts(prev => prev.map(post => 
+//         post.id === postId ? { ...post, bookmarked: true } : post
+//       ));
+//     }
+//   } catch (err) {
+//     console.error("Bookmark action error:", err);
+//   }
+// };
+
+
+
+
+
+
+
+
+
+
+
+
+  
   return (
     <div className="dashboard-page">
       {/* Image Expansion Modal */}
@@ -356,6 +588,7 @@ export default function Dashboard() {
                       <strong>{p.username}</strong>
                       <div className="post-meta">
                         {p.college} • {p.type === "campus" ? "🎓 Campus" : "💼 Career"}
+                        {/* {p.createdAt ? new Date(p.createdAt).toLocaleString() : "Unknown"} */}
                       </div>
                     </div>
                   </div>
@@ -403,6 +636,46 @@ export default function Dashboard() {
                   >
                     {p.likedByUser ? "❤️" : "🤍"} {p.likesCount || 0}
                   </button>
+
+
+
+{/* 
+                    <button
+                  className="report-btn"
+                  onClick={async () => {
+                    if (!currentUser.userId) {
+                      alert("You must be logged in to report posts.");
+                      return;
+                    }
+
+                    const reason = prompt("Why are you reporting this post? (optional)");
+                    if (reason === null) return; // User clicked cancel
+
+                    try {
+                      const res = await reportPost(p.id, currentUser.userId, reason);
+                      if (res.success) {
+                        alert("✅ " + res.message);
+                      } else {
+                        alert("❌ " + res.message);
+                      }
+                    } catch (err) {
+                      console.error("Report post error:", err);
+                      alert("❌ Error reporting post");
+                    }
+                  }}
+                >
+                  🚨 Report
+                </button> */}
+
+
+
+
+
+
+
+
+
+
 
                   <button
                     className="view-comments-btn"
